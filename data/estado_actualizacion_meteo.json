@@ -1,5 +1,5 @@
 {
-  "ejecucion_utc": "2026-11-26T19:46:39+00:00",
+  "ejecucion_utc": "2026-11-27T19:50:44+00:00",
   "sitio": "Bordenave / INTA",
   "latitud": -37.85,
   "longitud": -63.02,
@@ -13,17 +13,18 @@
     "2026-06-08",
     "2026-06-09",
     "2026-06-10",
-    "2026-11-12"
+    "2026-11-12",
+    "2026-11-26"
   ],
   "fuente_provisional": "ECMWF_IFS_HISTORICO",
-  "filas_provisionales": 8,
+  "filas_provisionales": 9,
   "inicio_provisional": "2026-06-04",
-  "fin_provisional": "2026-11-12",
+  "fin_provisional": "2026-11-26",
   "fecha_fin_campania": "2026-12-31",
   "fuente_pronostico": "ECMWF_IFS_ENS_025",
   "estadistico_operativo": "P50",
-  "inicio_pronostico": "2026-11-26",
-  "fin_pronostico": "2026-12-02",
-  "miembros_validos_min": 50,
+  "inicio_pronostico": "2026-11-27",
+  "fin_pronostico": "2026-12-03",
+  "miembros_validos_min": 48,
   "huecos_finales": []
 }
