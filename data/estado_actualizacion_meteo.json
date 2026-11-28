@@ -1,5 +1,5 @@
 {
-  "ejecucion_utc": "2026-11-28T18:34:05+00:00",
+  "ejecucion_utc": "2026-11-28T23:55:05+00:00",
   "sitio": "Bordenave / INTA",
   "latitud": -37.85,
   "longitud": -63.02,
@@ -26,6 +26,6 @@
   "estadistico_operativo": "P50",
   "inicio_pronostico": "2026-11-28",
   "fin_pronostico": "2026-12-04",
-  "miembros_validos_min": 45,
+  "miembros_validos_min": 49,
   "huecos_finales": []
 }
