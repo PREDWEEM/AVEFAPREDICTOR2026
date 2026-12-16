@@ -1,10 +1,10 @@
 {
-  "ejecucion_utc": "2026-12-15T07:53:53+00:00",
+  "ejecucion_utc": "2026-12-16T04:50:52+00:00",
   "sitio": "Bordenave / INTA",
   "latitud": -37.85,
   "longitud": -63.02,
   "estado_siga": "SIGA_remoto",
-  "ultima_observacion_siga": "2026-12-13",
+  "ultima_observacion_siga": "2026-12-14",
   "huecos_siga": [
     "2026-06-04",
     "2026-06-05",
@@ -14,17 +14,17 @@
     "2026-06-09",
     "2026-06-10",
     "2026-11-12",
-    "2026-12-14"
+    "2026-12-15"
   ],
   "fuente_provisional": "ECMWF_IFS_HISTORICO",
   "filas_provisionales": 9,
   "inicio_provisional": "2026-06-04",
-  "fin_provisional": "2026-12-14",
+  "fin_provisional": "2026-12-15",
   "fecha_fin_campania": "2026-12-31",
   "fuente_pronostico": "ECMWF_IFS_ENS_025",
   "estadistico_operativo": "P50",
-  "inicio_pronostico": "2026-12-15",
-  "fin_pronostico": "2026-12-21",
-  "miembros_validos_min": 45,
+  "inicio_pronostico": "2026-12-16",
+  "fin_pronostico": "2026-12-22",
+  "miembros_validos_min": 50,
   "huecos_finales": []
 }
