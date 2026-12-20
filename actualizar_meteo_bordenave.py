@@ -503,37 +503,56 @@ def obtener_siga_dataframe(
             errores.append(f"SIGA remoto: {error}")
             print(f"⚠️ Falló la consulta remota SIGA: {error}")
 
+    # Sin SIGA remoto: se UNEN la caché (lo último que se bajó de SIGA) y el archivo local (respaldo subido a mano).
+    # Antes se usaba primero el archivo local y se sobrescribía la caché con él: con un archivo viejo (A872817.xls,
+    # con datos de 2026) la caché quedaba vacía en la campaña 2027 cada vez que SIGA no respondía y la actualización
+    # fallaba pasadas las primeras semanas del año. Misma corrección que en LOLIUM_BOR2026 (PR #81).
+    fecha_limite = fecha_fin + timedelta(days=1)
+
+    def _en_campania(df: pd.DataFrame) -> pd.DataFrame:
+        fechas = pd.to_datetime(df["Fecha"], errors="coerce")
+        df = df.loc[fechas.notna() & (fechas.dt.date >= CAMPANIA_START) & (fechas.dt.date < fecha_limite)].copy()
+        df["Fecha"] = pd.to_datetime(df["Fecha"]).dt.strftime("%Y-%m-%d")
+        return df
+
+    partes: list[tuple[pd.DataFrame, str]] = []
+    if ARCHIVO_SIGA_CACHE.exists() and archivo_forzado is None:
+        try:
+            print("📦 Leyendo caché observado de SIGA Bordenave.")
+            partes.append((_en_campania(asegurar_columnas(pd.read_csv(ARCHIVO_SIGA_CACHE))), "SIGA_cache"))
+        except Exception as error:
+            errores.append(f"Caché SIGA: {error}")
+            print(f"⚠️ Falló la caché SIGA: {error}")
+
     archivo_local = buscar_archivo_siga_local(archivo_forzado)
     if archivo_local is not None:
         try:
             print(f"📄 Leyendo respaldo SIGA local: {archivo_local}")
             tabla = leer_tabla_siga_local(archivo_local)
-            df = normalizar_dataframe_siga(
-                tabla,
-                fecha_limite_exclusiva=fecha_fin + timedelta(days=1),
-            )
-            escribir_csv_atomico(df, ARCHIVO_SIGA_CACHE)
-            return df, f"SIGA_local:{archivo_local.name}"
+            local = normalizar_dataframe_siga(tabla, fecha_limite_exclusiva=fecha_limite)
+            partes.append((local, f"SIGA_local:{archivo_local.name}"))
         except Exception as error:
             errores.append(f"SIGA local: {error}")
             print(f"⚠️ Falló el archivo SIGA local: {error}")
 
-    if ARCHIVO_SIGA_CACHE.exists():
-        try:
-            print("📦 Utilizando caché observado de SIGA Bordenave.")
-            cache = pd.read_csv(ARCHIVO_SIGA_CACHE)
-            cache = asegurar_columnas(cache)
-            cache["Fecha_dt"] = pd.to_datetime(cache["Fecha"], errors="coerce")
-            cache = cache.dropna(subset=["Fecha_dt"])
-            cache = cache.loc[
-                (cache["Fecha_dt"].dt.date >= CAMPANIA_START)
-                & (cache["Fecha_dt"].dt.date < fecha_fin + timedelta(days=1))
-            ].copy()
-            cache["Fecha"] = cache["Fecha_dt"].dt.strftime("%Y-%m-%d")
-            cache = cache.drop(columns=["Fecha_dt"])
-            return asegurar_columnas(cache), "SIGA_cache"
-        except Exception as error:
-            errores.append(f"Caché SIGA: {error}")
+    if partes:
+        # en fechas repetidas manda la caché (bajada de SIGA más recientemente); el resto suma fechas
+        df = (
+            pd.concat([d for d, _ in partes], ignore_index=True)
+            .drop_duplicates(subset=["Fecha"], keep="first")
+            .sort_values("Fecha")
+            .reset_index(drop=True)
+        )
+        df = asegurar_columnas(df)
+        origen = "+".join(n for _, n in partes)
+        # la caché solo crece: nunca se reemplaza por una serie con menos fechas, ni por una vacía
+        if not df.empty and (partes[0][1] != "SIGA_cache" or len(df) >= len(partes[0][0])):
+            escribir_csv_atomico(df, ARCHIVO_SIGA_CACHE)
+        if df.empty:
+            print(f"ℹ️ SIGA sin conexión y sin observaciones de la campaña en {origen}.")
+        else:
+            print(f"✅ SIGA sin conexión: {len(df)} días observados de {origen} (último {df['Fecha'].max()}).")
+        return df, origen
 
     raise RuntimeError("No fue posible obtener datos SIGA. " + " | ".join(errores))
 
