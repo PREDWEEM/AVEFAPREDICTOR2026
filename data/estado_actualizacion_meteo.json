@@ -1,20 +1,22 @@
 {
-  "ejecucion_utc": "2027-01-02T00:01:08+00:00",
+  "ejecucion_utc": "2027-01-02T17:01:50+00:00",
   "sitio": "Bordenave / INTA",
   "latitud": -37.85,
   "longitud": -63.02,
   "estado_siga": "SIGA_remoto",
   "ultima_observacion_siga": null,
-  "huecos_siga": [],
-  "fuente_provisional": null,
-  "filas_provisionales": 0,
-  "inicio_provisional": null,
-  "fin_provisional": null,
+  "huecos_siga": [
+    "2027-01-01"
+  ],
+  "fuente_provisional": "ECMWF_IFS_HISTORICO",
+  "filas_provisionales": 1,
+  "inicio_provisional": "2027-01-01",
+  "fin_provisional": "2027-01-01",
   "fecha_fin_campania": "2027-12-31",
   "fuente_pronostico": "ECMWF_IFS_ENS_025",
   "estadistico_operativo": "P50",
-  "inicio_pronostico": "2027-01-01",
-  "fin_pronostico": "2027-01-07",
-  "miembros_validos_min": 49,
+  "inicio_pronostico": "2027-01-02",
+  "fin_pronostico": "2027-01-08",
+  "miembros_validos_min": 50,
   "huecos_finales": []
 }
